@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Crystal OS Hybrid
+Comment=Lightweight macOS & Windows 11 Hybrid Desktop for Low-End PCs
+Exec=/usr/local/bin/crystal-session
+Type=Application
+DesktopNames=XFCE

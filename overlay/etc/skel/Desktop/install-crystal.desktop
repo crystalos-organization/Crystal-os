@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Install Crystal OS 1.0
+Comment=Install Crystal OS 1.0 to your hard drive or SSD
+Exec=/usr/local/bin/crystal-installer
+Icon=/usr/share/icons/hicolor/scalable/apps/crystal-logo.svg
+Terminal=false
+Type=Application
+Categories=System;

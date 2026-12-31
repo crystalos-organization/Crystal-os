@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Switch macOS / Win11 Mode
+Comment=Toggle Crystal OS between macOS Dock and Windows 11 Taskbar
+Exec=/usr/local/bin/crystal-mode toggle
+Icon=preferences-desktop-theme
+Terminal=false
+Type=Application
+Categories=Settings;DesktopSettings;

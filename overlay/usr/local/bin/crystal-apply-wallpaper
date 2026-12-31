@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+WP="/usr/share/backgrounds/crystal/crystal-aurora.svg"
+sleep 1
+for prop in $(xfconf-query -c xfce4-desktop -l 2>/dev/null | grep 'last-image$' || true); do
+    xfconf-query -c xfce4-desktop -p "$prop" -s "$WP" 2>/dev/null || true
+done

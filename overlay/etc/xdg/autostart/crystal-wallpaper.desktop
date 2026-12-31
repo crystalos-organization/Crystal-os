@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Crystal Wallpaper Applier
+Exec=/usr/local/bin/crystal-apply-wallpaper
+OnlyShowIn=XFCE;
+NoDisplay=true

@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+for bin in raye-installer calamares ubiquity; do
+    if command -v "$bin" >/dev/null 2>&1; then
+        if [ "$bin" = "calamares" ] && [ "${EUID}" -ne 0 ]; then
+            exec pkexec env DISPLAY="${DISPLAY:-:0}" XAUTHORITY="${XAUTHORITY:-$HOME/.Xauthority}" "$bin"
+        else
+            exec "$bin"
+        fi
+    fi
+done
+notify-send "Crystal OS" "No system installer found on this image." 2>/dev/null || true
+exit 1

@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+export XDG_CURRENT_DESKTOP=XFCE
+
+SAFE_GRAPHICS=0
+if grep -qwE 'nomodeset|xforcevesa|fbdev' /proc/cmdline 2>/dev/null; then
+    SAFE_GRAPHICS=1
+fi
+if ! ls /dev/dri/card* >/dev/null 2>&1; then
+    SAFE_GRAPHICS=1
+fi
+
+if [ "$SAFE_GRAPHICS" -eq 1 ]; then
+    xfconf-query -c xfwm4 -p /general/use_compositing -n -t bool -s false 2>/dev/null || \
+        xfconf-query -c xfwm4 -p /general/use_compositing -s false 2>/dev/null || true
+else
+    if command -v picom >/dev/null 2>&1; then
+        picom --backend xrender --no-vsync -b >/dev/null 2>&1 || true
+    fi
+fi
+
+# Mark Desktop launchers trusted so XFCE opens them cleanly with no warning
+if [ -d "$HOME/Desktop" ]; then
+    for f in "$HOME/Desktop/"*.desktop; do
+        [ -f "$f" ] || continue
+        chmod +x "$f" 2>/dev/null || true
+        command -v gio >/dev/null 2>&1 && gio set "$f" metadata::trusted true 2>/dev/null || true
+    done
+fi
+
+command -v nm-applet >/dev/null 2>&1 && nm-applet >/dev/null 2>&1 &
+command -v blueman-applet >/dev/null 2>&1 && blueman-applet >/dev/null 2>&1 &
+
+(sleep 1 && /usr/local/bin/crystal-mode restore) &
+
+exec startxfce4
